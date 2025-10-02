@@ -2,6 +2,10 @@
 
 An AI-powered chat assistant built on Cloudflare's infrastructure, featuring conversational memory and powered by Llama 3.3.
 
+## Youtube Video:
+
+https://youtu.be/oF_wekR1Yzs
+
 ## 🌟 Features
 
 - **LLM Integration**: Uses Llama 3.3 70B on Cloudflare Workers AI
@@ -37,7 +41,7 @@ User Input → Worker → Durable Object (Memory) → Workers AI → Response �
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/NaveenAlampally8/cf_ai_chat_assistant.git
 cd cf_ai_chat_assistant
 ```
 
@@ -79,6 +83,7 @@ npm run deploy
 ```
 
 After deployment, Wrangler will provide a URL like:
+
 ```
 https://cf-ai-chat-assistant.<your-subdomain>.workers.dev
 ```
@@ -121,6 +126,7 @@ No environment variables required - all configuration is in `wrangler.toml`
 Send a message to the AI assistant.
 
 **Request:**
+
 ```json
 {
   "message": "Hello, how are you?",
@@ -129,6 +135,7 @@ Send a message to the AI assistant.
 ```
 
 **Response:**
+
 ```json
 {
   "response": "I'm doing well, thank you! How can I help you today?"
@@ -140,6 +147,7 @@ Send a message to the AI assistant.
 Retrieve conversation history for a session.
 
 **Response:**
+
 ```json
 {
   "messages": [
@@ -154,6 +162,7 @@ Retrieve conversation history for a session.
 Clear conversation history for a session.
 
 **Response:**
+
 ```json
 {
   "success": true
@@ -174,9 +183,9 @@ Clear conversation history for a session.
 
 ### Testing Memory
 
-1. Ask: "My name is John"
-2. Ask: "What's my name?" 
-3. Should respond with "John"
+1. Ask: "My name is Naveen"
+2. Ask: "What's my name?"
+3. Should respond with "Naveen"
 
 ## 🔐 Security Considerations
 
@@ -185,17 +194,12 @@ Clear conversation history for a session.
 - CORS enabled for all origins (restrict in production)
 - Rate limiting not implemented (add via Cloudflare rules)
 
-## 📊 Performance
-
-- **Cold Start**: ~50-100ms (Cloudflare Workers)
-- **AI Response**: ~2-5 seconds (depends on prompt complexity)
-- **Memory Operations**: ~10-20ms (Durable Objects)
-
 ## 🛠️ Troubleshooting
 
 ### Error: "AI binding not found"
 
 Ensure `wrangler.toml` has the AI binding:
+
 ```toml
 [ai]
 binding = "AI"
@@ -204,6 +208,7 @@ binding = "AI"
 ### Error: "Durable Object not found"
 
 Run migrations:
+
 ```bash
 wrangler deployments
 ```
@@ -211,6 +216,7 @@ wrangler deployments
 ### Local development not working
 
 Clear Wrangler cache:
+
 ```bash
 rm -rf .wrangler
 npm run dev
@@ -226,17 +232,3 @@ npm run dev
 - [ ] Multi-language support
 - [ ] Conversation branching
 - [ ] Admin dashboard
-
-## 📄 License
-
-MIT
-
-## 👤 Author
-
-Created for Cloudflare AI Engineer position assignment
-
-## 🙏 Acknowledgments
-
-- Cloudflare Workers AI team
-- Llama 3.3 by Meta
-- Hono framework contributors
