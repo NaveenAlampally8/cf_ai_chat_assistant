@@ -222,13 +222,3 @@ rm -rf .wrangler
 npm run dev
 ```
 
-## 📝 Future Enhancements
-
-- [ ] Add authentication (OAuth, API keys)
-- [ ] Implement rate limiting
-- [ ] Add conversation export (JSON, Markdown)
-- [ ] Support for file uploads
-- [ ] Voice input/output
-- [ ] Multi-language support
-- [ ] Conversation branching
-- [ ] Admin dashboard
